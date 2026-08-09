@@ -6,7 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import DatePicker, { formatDisplay } from "@/components/ui/date-picker";
 import { villas } from "@/lib/villas";
+
+const MAX_ENQUIRY_DATE = new Date(2028, 11, 31);
 
 type Fields = {
   name: string;
@@ -58,9 +61,15 @@ const validators: Record<keyof Fields, (v: string) => string | null> = {
     return null;
   },
   dates: (v) => {
-    if (!v.trim()) return "Please suggest one or more dates.";
-    if (v.length > 120) return "Please keep dates under 120 characters.";
-    if (hasMarkup(v)) return "Please use plain text for dates.";
+    if (!v.trim()) return "Please choose a preferred date.";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || hasMarkup(v))
+      return "Please choose a date from the calendar.";
+    const chosen = new Date(v + "T00:00:00");
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (chosen < today) return "That date has already passed. Please choose another.";
+    if (chosen > MAX_ENQUIRY_DATE)
+      return "Please choose a date on or before 31 December 2028.";
     return null;
   },
   guests: (v) => {
@@ -131,7 +140,7 @@ export default function EnquiryForm() {
     const firstInvalid = FIELD_ORDER.find((k) => nextErrors[k]);
     if (firstInvalid) {
       formRef.current
-        ?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
+        ?.querySelector<HTMLElement>(`#enquiry-${firstInvalid}`)
         ?.focus();
       return;
     }
@@ -144,7 +153,9 @@ export default function EnquiryForm() {
         email: fields.email.trim(),
         phone: fields.phone.trim(),
         villa: fields.villa,
-        dates: fields.dates.trim(),
+        dates: fields.dates
+          ? formatDisplay(new Date(fields.dates + "T00:00:00"))
+          : "",
         guests: fields.guests.trim(),
         message: fields.message.trim(),
       });
@@ -284,16 +295,18 @@ export default function EnquiryForm() {
         <Label htmlFor="enquiry-dates" className="text-foreground">
           Preferred Dates
         </Label>
-        <Input
-          id="enquiry-dates"
-          type="text"
-          placeholder="e.g. 14–21 September, flexible"
-          maxLength={120}
-          required
-          className={`mt-2 ${inputClass}`}
-          onChange={(e) => setField("dates", e.target.value)}
-          {...inputProps("dates")}
-        />
+        <div className="mt-2">
+          <DatePicker
+            id="enquiry-dates"
+            name="dates"
+            value={fields.dates}
+            onChange={(isoDate) => setField("dates", isoDate)}
+            onBlur={() => validateField("dates")}
+            ariaInvalid={Boolean(errors.dates)}
+            ariaDescribedBy={errors.dates ? errorId("dates") : undefined}
+            maxDate={MAX_ENQUIRY_DATE}
+          />
+        </div>
         {fieldError("dates")}
       </div>
 

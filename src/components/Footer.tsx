@@ -47,20 +47,30 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Aegean Villas Collection on Instagram"
-            className="opacity-90 transition-opacity hover:opacity-100"
+            className="transition-opacity hover:opacity-75"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
               <defs>
-                <linearGradient id="ig-gradient" x1="0" y1="24" x2="24" y2="0">
+                <linearGradient id="ig-gradient" x1="7" y1="23" x2="23" y2="7" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#FEDA75" />
                   <stop offset="35%" stopColor="#D62976" />
                   <stop offset="65%" stopColor="#962FBF" />
                   <stop offset="100%" stopColor="#4F5BD5" />
                 </linearGradient>
               </defs>
-              <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig-gradient)" />
-              <circle cx="12" cy="12" r="5" fill="none" stroke="#fff" strokeWidth="1.7" />
-              <circle cx="17.3" cy="6.7" r="1.1" fill="#fff" />
+              <circle cx="15" cy="15" r="14" fill="none" stroke="#DDD6C8" strokeWidth="1.2" />
+              <rect
+                x="9.5"
+                y="9.5"
+                width="11"
+                height="11"
+                rx="3.2"
+                fill="none"
+                stroke="url(#ig-gradient)"
+                strokeWidth="1.5"
+              />
+              <circle cx="15" cy="15" r="3" fill="none" stroke="url(#ig-gradient)" strokeWidth="1.5" />
+              <circle cx="18.3" cy="11.7" r="0.9" fill="url(#ig-gradient)" />
             </svg>
           </a>
           <a
@@ -68,13 +78,13 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Aegean Villas Collection on Facebook"
-            className="opacity-90 transition-opacity hover:opacity-100"
+            className="transition-opacity hover:opacity-75"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10.5" fill="#1877F2" />
+            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+              <circle cx="15" cy="15" r="14" fill="none" stroke="#DDD6C8" strokeWidth="1.2" />
               <path
-                d="M15 8.5h-1.5c-.5 0-1 .4-1 1V11h2.4l-.3 2.5H12.5V19h-2.5v-5.5H8V11h2V9.2C10 7.2 11.3 6 13.2 6H15v2.5z"
-                fill="#fff"
+                d="M17 10.3h-1.4c-.9 0-1.2.4-1.2 1.2v1.9h2.5l-.3 2.3h-2.2V21h-2.4v-5.3h-1.8v-2.3h1.8v-2.1c0-1.8 1.1-3.2 3-3.2H17v2.2z"
+                fill="#1877F2"
               />
             </svg>
           </a>
