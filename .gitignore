@@ -1,0 +1,56 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# environment — never commit real values; .env.example IS committed
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+!.env.example
+
+# build output
+/.next/
+/out/
+/build
+/dist
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# coverage
+/coverage
+
+# cache
+.cache/
+.parcel-cache/
+.turbo/
+
+# secrets / certificates
+*.pem
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

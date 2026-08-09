@@ -1,0 +1,36 @@
+# Aegean Villas Collection — Netlify configuration
+# Static export of a Next.js site. No functions, no server, no database.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # CSP built from what THIS project actually loads:
+    #  - scripts: only Next.js's own bundles; 'unsafe-inline' is required
+    #    because Next static export hydrates via inline <script> chunks
+    #    (no server, so no per-request nonces are possible).
+    #  - styles: self + inline (React style attributes / Tailwind runtime).
+    #  - fonts: self-hosted via next/font (Fraunces, Inter) — no Google
+    #    Fonts domain is contacted at runtime, only at build time.
+    #  - images: Unsplash CDN (villa photography), kept to https: only.
+    #  - connect: same-origin only (Netlify Forms posts to '/').
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+    X-Powered-By = ""
+    Server = ""
+
+# Long-cache immutable build assets (hashed filenames)
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
