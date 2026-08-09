@@ -94,6 +94,22 @@
   }
 }
 
+/*
+  Stay-card hover: lift + shadow, desktop pointer devices only.
+  Gated on (hover: hover) and (pointer: fine) so touch devices never
+  get a stuck hover state after tapping.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .stay-card {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+  }
+  .stay-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px -12px rgba(35, 36, 31, 0.18);
+    border-color: var(--accent-border);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

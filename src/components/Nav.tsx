@@ -7,8 +7,9 @@ const NAV_LINKS = [
   { href: "#villas", label: "Villas" },
   { href: "#about", label: "About" },
   { href: "#areas", label: "Areas" },
-  { href: "#enquire", label: "Enquire" },
 ];
+
+const MOBILE_LINKS = [...NAV_LINKS, { href: "#enquire", label: "Enquire" }];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,17 +32,37 @@ export default function Nav() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="flex items-center justify-between px-6 py-5 sm:px-10">
+      {/* Mobile bar: logo left, hamburger right */}
+      <nav className="flex items-center justify-between px-6 py-5 sm:hidden">
         <a
           href="#"
-          className={`font-display text-lg font-semibold tracking-[0.06em] transition-colors sm:text-xl ${
+          className={`font-display text-lg font-semibold tracking-[0.06em] transition-colors ${
             solid ? "text-foreground" : "text-white"
           }`}
         >
           Aegean Villas Collection
         </a>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className={`flex h-11 w-11 items-center justify-center ${
+            solid ? "text-foreground" : "text-white"
+          }`}
+        >
+          {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </nav>
 
-        <ul className="hidden items-center gap-8 sm:flex">
+      {/* Desktop bar: links left, name + descriptor centered, CTA right */}
+      <nav
+        className={`hidden grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 sm:grid ${
+          solid ? "py-4" : "py-7"
+        } transition-[padding] duration-300`}
+      >
+        <ul className="flex items-center gap-8 justify-self-start">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
@@ -58,18 +79,35 @@ export default function Nav() {
           ))}
         </ul>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className={`flex h-11 w-11 items-center justify-center sm:hidden ${
-            solid ? "text-foreground" : "text-white"
-          }`}
-        >
-          {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+        <div className="flex flex-col items-center justify-self-center text-center">
+          <a
+            href="#"
+            className={`font-display font-semibold tracking-[0.06em] transition-colors ${
+              solid ? "text-lg text-foreground" : "text-xl text-white"
+            }`}
+          >
+            Aegean Villas Collection
+          </a>
+          {!solid && (
+            <p className="mt-1 max-w-xs text-xs leading-snug text-white/90">
+              Twelve private villas across Limassol, Paphos, and the Troodos
+              foothills.
+            </p>
+          )}
+        </div>
+
+        <div className="justify-self-end">
+          <a
+            href="#enquire"
+            className={`inline-flex items-center border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] transition-colors ${
+              solid
+                ? "border-foreground text-foreground hover:bg-foreground hover:text-background"
+                : "border-white/70 text-white hover:bg-white hover:text-foreground"
+            }`}
+          >
+            Plan Your Stay
+          </a>
+        </div>
       </nav>
 
       {menuOpen && (
@@ -77,7 +115,7 @@ export default function Nav() {
           id="mobile-nav"
           className="flex flex-col gap-1 border-t border-border bg-background px-4 py-4 sm:hidden"
         >
-          {NAV_LINKS.map((link) => (
+          {MOBILE_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
